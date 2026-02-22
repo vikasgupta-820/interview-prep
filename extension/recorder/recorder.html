@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Practice - Recording</title>
+  <link rel="stylesheet" href="recorder.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <h1>🎥 Practice Session</h1>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-text">
+          Question <span id="currentQuestionNum">1</span> of <span id="totalQuestions">12</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <div class="video-section">
+        <div class="video-container">
+          <video id="videoPreview" autoplay muted playsinline></video>
+          <div id="recordingIndicator" class="recording-indicator hidden">
+            <span class="rec-dot"></span>
+            <span class="rec-text">RECORDING</span>
+            <span class="rec-time" id="recordingTime">0:00</span>
+          </div>
+          <div id="speechIndicator" class="speech-indicator hidden">
+            <span class="speech-icon">🎤</span>
+            <span class="speech-text">Listening...</span>
+            <span id="wordCount" class="word-count">0 words</span>
+          </div>
+        </div>
+        
+        <div class="camera-controls">
+          <button id="toggleCameraBtn" class="control-btn">
+            <span class="icon">📷</span>
+            <span>Toggle Camera</span>
+          </button>
+          <button id="toggleMicBtn" class="control-btn">
+            <span class="icon">🎤</span>
+            <span>Toggle Mic</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="question-section">
+        <div class="question-card">
+          <div class="question-header">
+            <span id="questionType" class="question-type">BEHAVIORAL</span>
+            <span id="questionDifficulty" class="difficulty medium">Medium</span>
+          </div>
+          <h2 id="questionText" class="question-text">
+            Tell me about a time when you faced a significant challenge...
+          </h2>
+        </div>
+
+        <div class="tips-card">
+          <h3>💡 Tips for answering:</h3>
+          <ul>
+            <li>Use the STAR method (Situation, Task, Action, Result)</li>
+            <li>Be specific with examples and metrics</li>
+            <li>Keep your answer under 2 minutes</li>
+            <li>Maintain eye contact with the camera</li>
+          </ul>
+        </div>
+
+        <div class="timer-card">
+          <div class="timer-display" id="answerTimer">0:00</div>
+          <div class="timer-label">Answer Duration</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-section">
+      <button id="startRecordingBtn" class="btn btn-primary">
+        Start Recording Answer
+      </button>
+      <button id="stopRecordingBtn" class="btn btn-danger hidden">
+        Stop Recording
+      </button>
+      <button id="nextQuestionBtn" class="btn btn-secondary hidden">
+        Next Question →
+      </button>
+      <button id="finishSessionBtn" class="btn btn-success hidden">
+        Finish Session
+      </button>
+    </div>
+
+    <div id="completionModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>🎉 Practice Session Complete!</h2>
+        <p>You've completed all questions. Your responses are being analyzed...</p>
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Analyzing your responses with AI...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="recorder.js"></script>
+</body>
+</html>

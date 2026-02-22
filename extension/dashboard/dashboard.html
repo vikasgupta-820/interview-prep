@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Results Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-content">
+        <div class="header-left">
+          <h1>📊 Interview Results</h1>
+          <p id="sessionDate" class="session-date"></p>
+        </div>
+        <div class="header-right">
+          <button id="debugBtn" class="debug-btn" title="Show Debug Info">🐛 Debug</button>
+          <div class="overall-score">
+            <div class="score-label">Overall Score</div>
+            <div id="overallScore" class="score-value">--</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <aside class="sidebar">
+        <h3>Questions</h3>
+        <div id="questionsList" class="questions-nav"></div>
+      </aside>
+
+      <main class="content-area">
+        <div id="summaryView" class="view">
+          <div class="summary-grid">
+            <div class="stat-card">
+              <div class="stat-icon">📝</div>
+              <div class="stat-content">
+                <div class="stat-value" id="totalQuestions">0</div>
+                <div class="stat-label">Questions Answered</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon">⏱️</div>
+              <div class="stat-content">
+                <div class="stat-value" id="avgDuration">0:00</div>
+                <div class="stat-label">Avg Answer Time</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon">💬</div>
+              <div class="stat-content">
+                <div class="stat-value" id="avgFillerWords">0</div>
+                <div class="stat-label">Avg Filler Words</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon">🎯</div>
+              <div class="stat-content">
+                <div class="stat-value" id="starMethodCount">0</div>
+                <div class="stat-label">STAR Method Used</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="insights-section">
+            <h2>Key Insights</h2>
+            <div class="insights-grid">
+              <div class="insight-card strengths">
+                <h3>💪 Top Strengths</h3>
+                <ul id="topStrengths"></ul>
+              </div>
+              <div class="insight-card improvements">
+                <h3>📈 Areas for Improvement</h3>
+                <ul id="topImprovements"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-section">
+            <h2>Performance by Question</h2>
+            <div id="performanceChart" class="chart"></div>
+          </div>
+        </div>
+
+        <div id="questionDetailView" class="view hidden">
+          <div class="detail-header">
+            <button id="backToSummaryBtn" class="back-btn">← Back to Summary</button>
+            <div class="question-meta">
+              <span id="detailQuestionType" class="question-type">BEHAVIORAL</span>
+              <span id="detailDifficulty" class="difficulty medium">Medium</span>
+            </div>
+          </div>
+
+          <div class="question-display">
+            <h2 id="detailQuestionText" class="question-text"></h2>
+          </div>
+
+          <div class="video-playback">
+            <video id="playbackVideo" controls></video>
+          </div>
+
+          <div class="analysis-section">
+            <div class="score-breakdown">
+              <h3>Score Breakdown</h3>
+              <div class="score-bars">
+                <div class="score-bar-item">
+                  <div class="score-bar-label">Content Quality</div>
+                  <div class="score-bar-container">
+                    <div id="contentScoreBar" class="score-bar" style="width: 0%"></div>
+                    <span id="contentScoreValue" class="score-bar-value">0</span>
+                  </div>
+                </div>
+                <div class="score-bar-item">
+                  <div class="score-bar-label">Confidence</div>
+                  <div class="score-bar-container">
+                    <div id="confidenceScoreBar" class="score-bar" style="width: 0%"></div>
+                    <span id="confidenceScoreValue" class="score-bar-value">0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="feedback-section">
+              <div class="feedback-card">
+                <h3>✅ What You Did Well</h3>
+                <ul id="detailStrengths"></ul>
+              </div>
+              <div class="feedback-card">
+                <h3>🎯 How to Improve</h3>
+                <ul id="detailImprovements"></ul>
+              </div>
+            </div>
+
+            <div class="ai-feedback">
+              <h3>💡 AI Feedback</h3>
+              <p id="detailFeedback"></p>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-item">
+                <div class="metric-label">Speaking Pace</div>
+                <div id="speakingPaceValue" class="metric-value">-- WPM</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-label">Filler Words</div>
+                <div id="fillerWordsValue" class="metric-value">--</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-label">Duration</div>
+                <div id="durationValue" class="metric-value">--</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-label">STAR Method</div>
+                <div id="starMethodValue" class="metric-value">--</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

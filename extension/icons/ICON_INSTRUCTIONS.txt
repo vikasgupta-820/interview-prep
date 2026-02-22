@@ -1,0 +1,64 @@
+ICON CREATION INSTRUCTIONS
+===========================
+
+The extension needs three icon files. Here are easy ways to create them:
+
+METHOD 1: Use an Online Generator (Easiest)
+--------------------------------------------
+1. Visit: https://www.favicon-generator.org/
+2. Upload any square image you like (or create a simple one)
+3. Download the generated favicons
+4. Rename the files to:
+   - favicon-16x16.png → icon16.png
+   - favicon-48x48.png → icon48.png  
+   - favicon-96x96.png → icon128.png (or create 128x128)
+5. Place all three files in this icons/ folder
+
+METHOD 2: Create Simple Colored Squares
+-----------------------------------------
+Using any image editor (Paint, GIMP, Photoshop, etc.):
+
+1. Create three new images:
+   - 16 x 16 pixels
+   - 48 x 48 pixels  
+   - 128 x 128 pixels
+
+2. Fill each with a solid color
+   Recommended: Purple #667eea (or any color you like)
+
+3. Optionally add text:
+   - Add "IP" or "🎯" emoji in white
+
+4. Save as PNG files:
+   - icon16.png
+   - icon48.png
+   - icon128.png
+
+5. Place in this icons/ folder
+
+METHOD 3: Convert the SVG (icon.svg)
+-------------------------------------
+An SVG file (icon.svg) is already in this folder.
+Convert it to PNG using:
+
+Option A - Online converter:
+  1. Visit: https://cloudconvert.com/svg-to-png
+  2. Upload icon.svg
+  3. Convert to 16x16, 48x48, and 128x128
+  4. Download and rename
+
+Option B - Command line (if you have ImageMagick):
+  convert icon.svg -resize 16x16 icon16.png
+  convert icon.svg -resize 48x48 icon48.png
+  convert icon.svg -resize 128x128 icon128.png
+
+TEMPORARY WORKAROUND
+--------------------
+If you want to test the extension immediately without icons:
+
+1. Use any three PNG images you have
+2. Rename them to icon16.png, icon48.png, icon128.png
+3. Place them here
+4. The extension will work fine (icons just might look odd)
+
+The extension will still function without perfect icons!
